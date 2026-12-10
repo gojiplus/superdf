@@ -407,7 +407,8 @@ as_survey <- function(x, weight, domain = FALSE) {
     )
   }
   design <- as_survey(x, weight, domain)
-  absent <- sum(is.na(design$variables[[outcome]]))
+  observed <- !is.na(design$variables[[outcome]])
+  absent <- sum(!observed)
   .need(
     missing != "fail" || absent == 0L,
     "Missing outcomes: choose a missing-data policy explicitly.",
@@ -420,6 +421,9 @@ as_survey <- function(x, weight, domain = FALSE) {
   analysis$missing <- missing
   analysis$missing_rows <- absent
   analysis$used_rows <- nrow(x) - absent
+  if (absent > 0L) {
+    design <- design[observed, ]
+  }
   analysis$design_df <- survey::degf(design)
   .need(
     length(analysis$design_df) == 1L &&
