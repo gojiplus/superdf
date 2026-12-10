@@ -15,7 +15,9 @@ estimate_mean(x, outcome, weight, domain = FALSE, missing = c("fail", "omit"))
 
 \item{domain}{Interpret a restricted view as a population domain.}
 
-\item{missing}{fail or omit. Omission is recorded and does not justify nonresponse assumptions.}
+\item{missing}{fail or omit. Omission restricts the survey design to rows
+with observed outcomes for both estimation and design degrees of freedom.
+The receipt records the omitted count. Omission does not justify nonresponse assumptions.}
 }
 \value{
 A studyframe_result; uses the same requirements as check_analysis.
